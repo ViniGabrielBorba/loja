@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre Nós - Encanto Secreto</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital@1&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Montserrat', sans-serif; }
+body { background: #FFF7F7; color: #1C1C1C; scroll-behavior: smooth; }
+
+/* HEADER */
+header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 40px; background:#7B1E3D; color:white; position:sticky; top:0; z-index:1000;
+}
+header .logo { font-family: 'Lora', serif; font-size:1.8rem; font-weight:700; }
+header nav a { color:white; text-decoration:none; margin:0 15px; font-weight:600; transition:0.3s; }
+header nav a:hover { color:#FFC700; }
+header .cart-icon { cursor:pointer; font-size:1.5rem; position:relative; }
+header .cart-count { position:absolute; top:-10px; right:-10px; background:#D4AF37; color:#fff; border-radius:50%; padding:2px 6px; font-size:0.8rem; }
+
+/* MENU MOBILE */
+.menu-toggle {
+    display:none;
+    font-size:1.8rem;
+    cursor:pointer;
+    color:white;
+    margin-left:10px;
+}
+@media(max-width:768px){
+    nav { 
+        position:fixed; top:0; right:-100%; height:100%; width:220px;
+        background:#7B1E3D; flex-direction:column; align-items:flex-start;
+        padding:60px 20px; display:flex; gap:20px; transition:0.4s; z-index:1500;
+    }
+    nav.active { right:0; }
+    .menu-toggle { display:block; }
+    header { justify-content:space-between; }
+}
+
+/* BANNER */
+.banner {
+    width:100%; height:400px; background:url('lan3.jpg') center/cover no-repeat;
+    display:flex; align-items:center; justify-content:center; position:relative;
+}
+.banner::after {
+    content:""; position:absolute; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.4);
+}
+.banner h1 {
+    position:relative; color:white; font-family:'Lora', serif; font-size:3rem; text-shadow:2px 2px 8px rgba(0,0,0,0.6);
+}
+
+/* SEÇÃO SOBRE */
+.section { max-width:1200px; margin:60px auto; padding:0 20px; text-align:center; }
+.section h2 { font-family:'Lora', serif; color:#7B1E3D; font-size:2.2rem; margin-bottom:25px; }
+.section p { line-height:1.8; margin-bottom:25px; color:#1C1C1C; font-size:1rem; max-width:900px; margin-left:auto; margin-right:auto; }
+
+/* CARDS VISÃO, MISSÃO, VALORES */
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:30px; margin-top:40px; }
+.card { background:#FFF5E1; border-radius:20px; padding:30px; box-shadow:0 10px 25px rgba(0,0,0,0.1); transition:0.4s; position:relative; overflow:hidden; }
+.card::before {
+    content:"";
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    background:linear-gradient(135deg, rgba(255,215,55,0.15), rgba(123,30,61,0.1));
+    z-index:0;
+}
+.card h3 { color:#7B1E3D; font-family:'Lora', serif; font-size:1.6rem; margin-bottom:15px; position:relative; z-index:1; }
+.card p { color:#1C1C1C; line-height:1.7; position:relative; z-index:1; }
+.card:hover { transform: translateY(-10px); box-shadow:0 15px 30px rgba(0,0,0,0.2); }
+
+/* FOOTER */
+footer { background:#7B1E3D; color:white; padding:40px 20px; text-align:center; margin-top:60px; }
+footer a { color:#D4AF37; text-decoration:none; margin:0 10px; transition:0.3s; }
+footer a:hover { color:#FFC700; }
+
+/* NOTIFICAÇÃO */
+#notification { position:fixed; top:20px; right:20px; background:#D4AF37; color:#fff; padding:15px 20px; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,0.2); opacity:0; transform:translateY(-20px); transition:0.5s; z-index:2000; }
+#notification.show { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVO */
+@media(max-width:768px){
+    header { padding:15px 20px; }
+    .banner { height:250px; }
+    .banner h1 { font-size:2rem; }
+    .cards { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="notification"></div>
+
+<header>
+    <div class="logo">Doce Lingeries</div>
+    <nav id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="lingeries.html">Lingeries</a>
+        <a href="encanto.html">Doce Lingeries</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <div class="cart-icon" onclick="alert('Carrinho do header aqui!')">🛒<span class="cart-count" id="cart-count">0</span></div>
+</header>
+
+<div class="banner">
+    <h1>Sobre Nós</h1>
+</div>
+
+<div class="section">
+    <h2>Nossa História</h2>
+    <p>A Encanto Secreto nasceu para celebrar a confiança e sensualidade da mulher moderna. Cada peça é feita para unir conforto, estilo e sofisticação, transmitindo elegância e empoderamento em cada detalhe.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Visão</h3>
+            <p>Ser referência em lingerie elegante e confortável, proporcionando autoestima e confiança para mulheres de todas as idades.</p>
+        </div>
+        <div class="card">
+            <h3>Missão</h3>
+            <p>Oferecer peças de alta qualidade que unam sensualidade, estilo e conforto, promovendo a beleza e empoderamento feminino.</p>
+        </div>
+        <div class="card">
+            <h3>Valores</h3>
+            <p>Qualidade, inovação, autenticidade e respeito às nossas clientes, celebrando a diversidade e a força da mulher.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Encanto Secreto © 2025 | Siga-nos:</p>
+    <a href="#">Instagram</a> | <a href="#">WhatsApp</a> | <a href="#">Facebook</a>
+</footer>
+
+<script>
+// Menu responsivo
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+menuToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+document.querySelectorAll('#nav-links a').forEach(link => { link.addEventListener('click', ()=>{ navLinks.classList.remove('active'); }); });
+</script>
+
+</body>
+</html>

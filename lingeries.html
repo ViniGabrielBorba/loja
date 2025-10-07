@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encanto Secreto - Promoções</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital@1&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* RESET */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Montserrat', sans-serif; }
+body { background: #F4C2C2; color: #1C1C1C; scroll-behavior: smooth; }
+
+/* HEADER */
+header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px; background:#7B1E3D; color:white; position:sticky; top:0; z-index:1000;
+}
+header .logo { font-family: 'Lora', serif; font-size:1.8rem; font-style:italic; }
+header nav a { color:white; text-decoration:none; margin:0 15px; font-weight:600; transition:0.3s; }
+header nav a:hover { color:#FFC700; text-decoration:underline; }
+header .cart-icon { cursor:pointer; font-size:1.5rem; position:relative; transition:0.3s; }
+header .cart-count { position:absolute; top:-10px; right:-10px; background:#D4AF37; color:#fff; border-radius:50%; padding:2px 6px; font-size:0.8rem; }
+
+/* MENU MOBILE */
+.menu-toggle {
+    display:none;
+    font-size:1.8rem;
+    cursor:pointer;
+    color:white;
+    margin-left:10px;
+}
+@media(max-width:768px){
+    nav { 
+        position:fixed; top:0; right:-100%; height:100%; width:220px;
+        background:#7B1E3D; flex-direction:column; align-items:flex-start;
+        padding:60px 20px; display:flex; gap:20px; transition:0.4s; z-index:1500;
+    }
+    nav.active { right:0; }
+    .menu-toggle { display:block; }
+    header { justify-content:space-between; }
+}
+
+/* BANNER */
+.banner {
+    width:100%; height:300px; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    color:white; font-family:'Lora', serif; font-size:2.2rem; text-shadow:2px 2px 8px rgba(0,0,0,0.5);
+    background:linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('lingerie-banner.jpg') center/cover no-repeat;
+}
+
+/* FILTROS */
+.filters { max-width:1200px; margin:20px auto; display:flex; justify-content:center; gap:15px; }
+.filters button { padding:10px 20px; border:none; border-radius:5px; background:#7B1E3D; color:white; cursor:pointer; font-weight:600; transition:0.3s; }
+.filters button:hover { background:#5C1430; }
+
+/* PRODUTOS */
+.products { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px; padding:20px; }
+.product { background:#FFF5E1; border-radius:10px; padding:15px; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.1); transition:0.3s; }
+.product:hover { transform: translateY(-5px); box-shadow:0 12px 20px rgba(0,0,0,0.2); }
+.product img { width:100%; border-radius:10px; transition:0.3s; }
+.product img:hover { transform: scale(1.05); }
+.product h3 { margin:15px 0 5px; color:#7B1E3D; }
+.product p { color:#7B1E3D; font-weight:600; margin-bottom:10px; }
+.product button { padding:10px 15px; border:none; background:#7B1E3D; color:white; cursor:pointer; border-radius:5px; font-weight:600; transition:0.3s; }
+.product button:hover { background:#5C1430; }
+
+/* CARRINHO */
+.cart-popup { position:fixed; top:0; right:-100%; width:350px; height:100%; background:#FFF5E1; box-shadow:-3px 0 15px rgba(0,0,0,0.2); transition:0.4s; padding:20px; z-index:1001; overflow-y:auto; }
+.cart-popup.active { right:0; }
+.cart-popup h2 { margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; }
+.cart-item { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+.cart-item img { width:60px; border-radius:5px; }
+.cart-item-info { flex:1; margin-left:10px; }
+.cart-item-info p { margin-bottom:5px; font-weight:600; }
+.cart-item button { background:#7B1E3D; border:none; color:white; padding:5px 10px; border-radius:5px; cursor:pointer; transition:0.3s; }
+.cart-item button:hover { background:#5C1430; }
+.checkout { margin-top:20px; padding:12px; background:#D4AF37; color:white; border:none; width:100%; font-weight:600; cursor:pointer; border-radius:5px; transition:0.3s; }
+.checkout:hover { background:#FFC700; }
+
+/* FOOTER */
+footer { background:#7B1E3D; color:white; padding:30px; text-align:center; margin-top:40px; }
+footer a { color:#D4AF37; text-decoration:none; margin:0 10px; transition:0.3s; }
+footer a:hover { color:#FFC700; text-decoration:underline; }
+
+/* NOTIFICAÇÃO */
+#notification { position:fixed; top:20px; right:20px; background:#D4AF37; color:#fff; padding:15px 20px; border-radius:5px; box-shadow:0 4px 10px rgba(0,0,0,0.2); opacity:0; transform:translateY(-20px); transition:0.5s; z-index:2000; }
+#notification.show { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVO */
+@media(max-width:768px){
+    .products { padding:15px; }
+    .banner { font-size:1.8rem; height:250px; }
+    .filters { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<div id="notification"></div>
+
+<header>
+    <div class="logo">Doce Lingeries</div>
+    <nav id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="lingeries.html">Lingeries</a>
+        <a href="encanto.html">Doce Lingeries</a>
+        <a href="contato.html">Contato</a>
+    </nav>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <div class="cart-icon" onclick="toggleCart()">🛒<span class="cart-count" id="cart-count">0</span></div>
+</header>
+
+<div class="banner">
+    Promoções Imperdíveis
+</div>
+
+<div class="filters">
+    <button onclick="filterProducts('todos')">Todos</button>
+    <button onclick="filterProducts('conjuntos')">Conjuntos</button>
+    <button onclick="filterProducts('sutia')">Sutiãs</button>
+    <button onclick="filterProducts('calcinha')">Calcinhas</button>
+</div>
+
+<div class="products" id="products"></div>
+
+<div class="cart-popup" id="cart">
+    <h2>Seu Carrinho <span style="cursor:pointer;" onclick="toggleCart()">❌</span></h2>
+    <div id="cart-items"></div>
+    <button class="checkout" onclick="checkout()">Finalizar Compra</button>
+</div>
+
+<footer>
+    <p>Encanto Secreto © 2025 | Siga-nos:</p>
+    <a href="#">Instagram</a> | <a href="#">WhatsApp</a> | <a href="#">Facebook</a>
+</footer>
+
+<script>
+const products = [
+    {id:1, name:"Conjunto Renda Vinho", category:"conjuntos", price:159, img:"ft1.png"},
+    {id:2, name:"Sutiã Preto Sexy", category:"sutia", price:99, img:"https://images.unsplash.com/photo-1600185366464-4179b3d8d49c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400"},
+    {id:3, name:"Calcinha Rosa Delicada", category:"calcinha", price:59, img:"https://images.unsplash.com/photo-1611599539361-dbc3e7e19d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400"},
+    {id:4, name:"Body Preto Transparente", category:"conjuntos", price:199, img:"https://images.unsplash.com/photo-1611080629092-07e06e90de38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400"},
+    {id:5, name:"Conjunto Nude Elegante", category:"conjuntos", price:149, img:"https://images.unsplash.com/photo-1611599539361-dbc3e7e19d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400"},
+];
+
+const productsContainer = document.getElementById('products');
+const cartPopup = document.getElementById('cart');
+const cartItemsContainer = document.getElementById('cart-items');
+const cartCount = document.getElementById('cart-count');
+const notification = document.getElementById('notification');
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+function renderProducts(list = products){
+    productsContainer.innerHTML = '';
+    list.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `
+            <img src="${p.img}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p>R$ ${p.price.toFixed(2)}</p>
+            <button onclick="addToCart(${p.id})">Adicionar</button>
+        `;
+        productsContainer.appendChild(div);
+    });
+}
+
+function filterProducts(category){
+    if(category === 'todos'){
+        renderProducts(products);
+    } else {
+        renderProducts(products.filter(p => p.category === category));
+    }
+}
+
+function renderCart(){
+    cartItemsContainer.innerHTML = '';
+    if(cart.length === 0){
+        cartItemsContainer.innerHTML = '<p>Seu carrinho está vazio.</p>';
+    }
+    cart.forEach((item,index)=>{
+        const div = document.createElement('div');
+        div.className='cart-item';
+        div.innerHTML=`
+            <img src="${item.img}" alt="${item.name}">
+            <div class="cart-item-info">
+                <p>${item.name}</p>
+                <p>R$ ${item.price.toFixed(2)}</p>
+            </div>
+            <button onclick="removeFromCart(${index})">❌</button>
+        `;
+        cartItemsContainer.appendChild(div);
+    });
+    cartCount.innerText = cart.length;
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function addToCart(id){
+    const product = products.find(p=>p.id===id);
+    cart.push(product);
+    renderCart();
+    showNotification(`${product.name} adicionado ao carrinho!`);
+}
+
+function removeFromCart(index){
+    const removed = cart[index];
+    cart.splice(index,1);
+    renderCart();
+    showNotification(`${removed.name} removido do carrinho!`);
+}
+
+function toggleCart(){
+    cartPopup.classList.toggle('active');
+}
+
+function checkout(){
+    if(cart.length===0){
+        showNotification("Seu carrinho está vazio!");
+        return;
+    }
+    let message = "Olá! Gostaria de comprar os seguintes produtos:\n";
+    cart.forEach(item=>{ message += `- ${item.name} - R$ ${item.price.toFixed(2)}\n`; });
+    message += `Total: R$ ${cart.reduce((a,b)=>a+b.price,0).toFixed(2)}`;
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/559999999999?text=${encodedMessage}`, '_blank');
+    showNotification("Pedido enviado para WhatsApp!");
+}
+
+function showNotification(msg){
+    notification.innerText = msg;
+    notification.classList.add('show');
+    setTimeout(()=>{ notification.classList.remove('show'); }, 2500);
+}
+
+// Menu responsivo
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+document.querySelectorAll('#nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});
+
+// Inicializa
+renderProducts();
+renderCart();
+</script>
+
+</body>
+</html>
